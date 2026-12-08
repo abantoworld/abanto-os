@@ -8,7 +8,7 @@ fn main() {
 
     match cmd {
         "build" => {
-            println!("[xtask] Building ABANTO OS ETERNITY-X v1.3 [ARS] Deep Validation Kernel & BIOS Bootloader...");
+            println!("[xtask] Building ABANTO OS ETERNITY-X v1.3 [ARS v1.2] Advanced Namespace Intelligence Kernel & BIOS Bootloader...");
 
             fs::create_dir_all("build/boot").unwrap();
             fs::create_dir_all("build/logs").unwrap();
@@ -100,7 +100,7 @@ fn main() {
             println!("[xtask] Clean complete.");
         }
         "info" => {
-            println!("ABANTO OS ETERNITY-X v1.3 [ARS] Deep Validation — Native x86_64 Hybrid Kernel & AbantoFS");
+            println!("ABANTO OS ETERNITY-X v1.3 [ARS v1.2] Advanced Namespace Intelligence — Native x86_64 Hybrid Kernel & AbantoFS");
         }
         _ => {
             eprintln!("Unknown xtask command: {}", cmd);

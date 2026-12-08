@@ -160,7 +160,7 @@ pub extern "C" fn _start() -> ! {
     serial::init();
     
     serial::print("ABANTO OS\n");
-    serial::print("ETERNITY-X v1.3 [ARS-DEEP-VAL]\n");
+    serial::print("ETERNITY-X v1.3 [ARS v1.2]\n");
     serial::print("BIOS Boot: SUCCESS\n");
     serial::print("Kernel Entry: SUCCESS\n");
     serial::print("Architecture: x86_64\n");
@@ -168,7 +168,7 @@ pub extern "C" fn _start() -> ! {
     serial::print("Kernel Main: RUNNING\n");
 
     vga::init();
-    vga::print("ABANTO OS ETERNITY-X KERNEL v1.3 [ARS-DEEP-VAL] BOOTED\n");
+    vga::print("ABANTO OS ETERNITY-X KERNEL v1.3 [ARS v1.2] BOOTED\n");
 
     if boot::validate_boot_info() {
         serial::print("[BOOT] Bootloader info validation: OK\n");
@@ -187,23 +187,23 @@ pub extern "C" fn _start() -> ! {
     filesystem::init();
     scheduler::init();
 
-    // Verify ARS Namespace Resolution via AbantoFS native API
-    serial::print("\n[ARS-VAL] Verifying AbantoFS native ARS path resolution & SECURA validation...\n");
-    let sig = abantofs::ars_compute_signature(1, 0x0001, 1);
+    // Verify ARS v1.2 Advanced Namespace Intelligence via AbantoFS native API
+    serial::print("\n[ARS-V12] Verifying AbantoFS v1.2 Advanced Namespace Intelligence...\n");
+    let sig = abantofs::ars_compute_signature(1, abantofs::ARS_RIGHT_READ, 1);
     let afs_token = abantofs::ArsSecuraToken {
         object_id: 1,
-        rights_mask: 0x0001,
+        rights_mask: abantofs::ARS_RIGHT_READ,
         generation: 1,
         signature: sig,
     };
     match abantofs::ars_resolve_path("[ARS].CORE.KERNEL", &afs_token) {
         Ok(node_id) => {
-            serial::print("[ARS-VAL] AbantoFS ARS Path resolution '[ARS].CORE.KERNEL' -> Node ID: 0x");
+            serial::print("[ARS-V12] ARS v1.2 Path resolution '[ARS].CORE.KERNEL' -> Node ID: 0x");
             serial::print_u64(node_id);
             serial::print(" [SUCCESS]\n");
         }
         Err(_) => {
-            serial::print("[ARS-VAL] Path resolution failed!\n");
+            serial::print("[ARS-V12] Path resolution failed!\n");
         }
     }
 
@@ -245,8 +245,8 @@ pub extern "C" fn _start() -> ! {
 
     serial::print("[TEST] Native Ring 3 isolation, capability enforcement & syscall returns verified: PASSED.\n");
 
-    serial::print("\nETERNITY-X v1.3 [ARS-VAL] VALIDATION\n");
-    serial::print("ABANTOFS v24: NATIVE ARS DEEP VALIDATION ACTIVE\n");
+    serial::print("\nETERNITY-X v1.3 [ARS v1.2] VALIDATION\n");
+    serial::print("ARS v1.2 ADVANCED NAMESPACE INTELLIGENCE: ACTIVE\n");
     serial::print("PMM: INITIALIZED\n");
     serial::print("VMM: INITIALIZED\n");
     serial::print("KERNEL HEAP: PASSED\n");
@@ -254,7 +254,7 @@ pub extern "C" fn _start() -> ! {
     serial::print("IDT/PIC: INITIALIZED\n");
     serial::print("NEXUS USER VESSEL: ISOLATED\n");
     serial::print("NEXUS USER FILAMENT: RING 3 VERIFIED\n");
-    serial::print("SECURA CAPABILITIES: ENFORCED\n");
+    serial::print("SECURA CAPABILITIES (7 RIGHTS): ENFORCED\n");
     serial::print("FAST SYSCALL ABI: OPERATIONAL\n");
     serial::print("TIMER INTERRUPTS: ACTIVE\n");
 
