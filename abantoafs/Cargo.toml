@@ -1,0 +1,11 @@
+[package]
+name = "abantofs_v24"
+version = "24.0.0"
+edition = "2021"
+description = "AbantoFS v24 (AFS-ULTIMA) 400-Year 16-Engine #![no_std] Storage Kernel"
+
+[workspace]
+members = [".", "xtask", "afs-cli"]
+
+[lib]
+crate-type = ["rlib"]

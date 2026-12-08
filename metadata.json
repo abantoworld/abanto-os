@@ -1,0 +1,6 @@
+{
+  "name": "ABANTO OS — ETERNITY-X Kernel & AbantoFS Control Center",
+  "description": "Freestanding Modular Hybrid Kernel, AbantoFS v24 (AFS-ULTIMA) 400-Year Storage, 16 Kernel Engines & QEMU Boot/Recovery Simulator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

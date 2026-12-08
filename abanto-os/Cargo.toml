@@ -1,0 +1,7 @@
+[workspace]
+members = [
+    "xtask",
+    "kernel",
+    "abantofs"
+]
+resolver = "2"

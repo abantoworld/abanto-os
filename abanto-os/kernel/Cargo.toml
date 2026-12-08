@@ -1,0 +1,7 @@
+[package]
+name = "abantofs_kernel"
+version = "24.1.3"
+edition = "2021"
+
+[dependencies]
+abantofs = { path = "../abantofs" }
